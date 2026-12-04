@@ -11,16 +11,17 @@
   <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
   <link rel="manifest" href="manifest.webmanifest">
   <script>
-    // 우리집 공개 시작 주소. 그냥 열면 아이콘 안내 화면을 보여 주고 주소를 ?go 로 바꿔 둡니다.
-    // 그 상태에서 '홈 화면에 추가'하면 홈 아이콘(?go)을 누를 때 곧바로 우리집 앱으로 갑니다.
+    // 우리집 공개 주소. 그냥 열면 곧바로 우리집 앱으로 갑니다.
+    // ?add (또는 우리집 설정에서 여는 ?u=) 로 열면 아이콘 안내를 보여 주고 주소를 기본 주소로 바꿔 둡니다.
+    // 그 상태에서 '홈 화면에 추가'하면 새 아이콘이 붙고, 누르면 곧바로 우리집으로 갑니다.
     (function () {
       var APP = 'https://script.google.com/macros/s/AKfycbw-Dapi44J7FpkDDhiyZol0Tyys3TqiVPGKdNarO3aoqJ2l9HPDQoOvKTJmOp0VnTkd/exec';
       var ok = /^https:\/\/script\.google\.com\/(a\/[^\/?#]+\/)?macros\/s\/[\w-]+\/exec$/;
       var q = new URLSearchParams(location.search);
-      if (q.has('go')) { var g = q.get('go'); location.replace(g && ok.test(g) ? g : APP); return; }
+      if (!q.has('add') && !q.has('u')) { var g = q.get('go'); location.replace(g && ok.test(g) ? g : APP); return; }
       var u = q.get('u');
       window.__SETUP__ = (u && ok.test(u)) ? u : APP;
-      history.replaceState(null, '', location.pathname + '?go');
+      history.replaceState(null, '', location.pathname);
     })();
   </script>
   <style>
@@ -50,7 +51,7 @@
     </div>
   </div>
   <script>
-    document.getElementById('setup').hidden = false; document.getElementById('open').href = window.__SETUP__;
+    if (window.__SETUP__) { document.getElementById('setup').hidden = false; document.getElementById('open').href = window.__SETUP__; }
   </script>
 </body>
 </html>
