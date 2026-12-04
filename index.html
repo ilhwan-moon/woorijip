@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>우리집</title>
+  <meta name="apple-mobile-web-app-title" content="우리집">
+  <meta name="theme-color" content="#BF623D">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="manifest" href="manifest.webmanifest">
+  <script>
+    // 홈 화면 바로가기 시작 페이지. 앱 주소는 여기 적지 않고, 우리집 앱 [설정]에서 ?u=주소 로 넘겨받습니다.
+    // ?go=주소 로 열리면(홈 화면 아이콘) 곧바로 우리집 앱으로 갑니다.
+    (function () {
+      var ok = /^https:\/\/script\.google\.com\/(a\/[^\/?#]+\/)?macros\/s\/[\w-]+\/exec$/;
+      var q = new URLSearchParams(location.search);
+      var go = q.get('go'), u = q.get('u');
+      if (go && ok.test(go)) { location.replace(go); return; }
+      window.__SETUP__ = (u && ok.test(u)) ? u : '';
+      if (window.__SETUP__) history.replaceState(null, '', location.pathname + '?go=' + encodeURIComponent(u));
+    })();
+  </script>
+  <style>
+    body { margin: 0; min-height: 100vh; font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+      background: #F9F5EF; color: #261D17; display: flex; align-items: center; justify-content: center; }
+    .box { max-width: 380px; padding: 32px 24px; text-align: center; }
+    img { width: 112px; height: 112px; border-radius: 26px; box-shadow: 0 8px 24px rgba(60,40,20,.18); }
+    h1 { font-size: 24px; margin: 18px 0 6px; }
+    p { color: #59514A; line-height: 1.6; font-size: 16px; }
+    ol { text-align: left; color: #3D342D; line-height: 1.9; font-size: 16px; padding-left: 22px; }
+    b { color: #913E20; }
+    a.btn { display: inline-block; margin-top: 14px; padding: 12px 22px; border-radius: 12px; background: #BF623D; color: #fff; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <img src="icon-512.png" alt="">
+    <h1>우리집</h1>
+    <div id="setup" hidden>
+      <p>이 화면에서 홈 화면에 추가하면 새 아이콘으로 바로가기가 생겨요.</p>
+      <ol>
+        <li>아이폰 Safari: 아래 <b>공유(↑)</b> → <b>홈 화면에 추가</b></li>
+        <li>안드로이드 Chrome: <b>⋮</b> → <b>홈 화면에 추가</b></li>
+        <li>예전 우리집 바로가기는 길게 눌러 삭제</li>
+      </ol>
+      <a class="btn" id="open">지금 우리집 열기</a>
+    </div>
+    <p id="nosetup" hidden>우리집 앱의 <b>설정 → 홈 화면 아이콘</b>에서 이 페이지를 열어 주세요.</p>
+  </div>
+  <script>
+    if (window.__SETUP__) { document.getElementById('setup').hidden = false; document.getElementById('open').href = window.__SETUP__; }
+    else document.getElementById('nosetup').hidden = false;
+  </script>
+</body>
+</html>
